@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { EnvelopeIcon, PhoneIcon, MapPinIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
-import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from 'react-icons/fa';
+import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn, FaSpinner } from 'react-icons/fa';
 import '../styles/Contact.css';
 
 export function Contact() {
@@ -13,6 +13,8 @@ export function Contact() {
     message: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const successRef = useRef<HTMLDivElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -21,19 +23,30 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real application, this would send the form data to a backend
-    setIsSubmitted(true);
+    setIsLoading(true);
+
+    // Simulate network request
     setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: ''
-      });
-    }, 5000);
+      setIsLoading(false);
+      setIsSubmitted(true);
+
+      // Focus success message for screen readers
+      setTimeout(() => {
+        successRef.current?.focus();
+      }, 100);
+
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: ''
+        });
+      }, 5000);
+    }, 1500);
   };
 
   const faqs = [
@@ -131,7 +144,12 @@ export function Contact() {
             {/* Contact Form Card */}
             <div className="contact-form-card">
               {isSubmitted ? (
-                <div className="success-message">
+                <div
+                  className="success-message"
+                  ref={successRef}
+                  tabIndex={-1}
+                  role="alert"
+                >
                   <CheckCircleIcon className="success-icon" />
                   <h3 className="success-title">Message Sent Successfully!</h3>
                   <p className="success-text">Thank you for reaching out. We'll get back to you as soon as possible.</p>
@@ -148,7 +166,9 @@ export function Contact() {
                   <form onSubmit={handleSubmit}>
                     <div className="form-row">
                       <div className="form-group">
-                        <label htmlFor="firstName" className="form-label">First Name</label>
+                        <label htmlFor="firstName" className="form-label">
+                          First Name <span className="required-star" aria-hidden="true">*</span>
+                        </label>
                         <input
                           type="text"
                           id="firstName"
@@ -157,11 +177,14 @@ export function Contact() {
                           value={formData.firstName}
                           onChange={handleChange}
                           required
+                          aria-required="true"
                         />
                       </div>
                       
                       <div className="form-group">
-                        <label htmlFor="lastName" className="form-label">Last Name</label>
+                        <label htmlFor="lastName" className="form-label">
+                          Last Name <span className="required-star" aria-hidden="true">*</span>
+                        </label>
                         <input
                           type="text"
                           id="lastName"
@@ -170,13 +193,16 @@ export function Contact() {
                           value={formData.lastName}
                           onChange={handleChange}
                           required
+                          aria-required="true"
                         />
                       </div>
                     </div>
                     
                     <div className="form-row">
                       <div className="form-group">
-                        <label htmlFor="email" className="form-label">Email Address</label>
+                        <label htmlFor="email" className="form-label">
+                          Email Address <span className="required-star" aria-hidden="true">*</span>
+                        </label>
                         <input
                           type="email"
                           id="email"
@@ -185,6 +211,7 @@ export function Contact() {
                           value={formData.email}
                           onChange={handleChange}
                           required
+                          aria-required="true"
                         />
                       </div>
                       
@@ -202,7 +229,9 @@ export function Contact() {
                     </div>
                     
                     <div className="form-group">
-                      <label htmlFor="subject" className="form-label">Subject</label>
+                      <label htmlFor="subject" className="form-label">
+                        Subject <span className="required-star" aria-hidden="true">*</span>
+                      </label>
                       <select
                         id="subject"
                         name="subject"
@@ -210,6 +239,7 @@ export function Contact() {
                         value={formData.subject}
                         onChange={handleChange}
                         required
+                        aria-required="true"
                       >
                         <option value="">Select a subject</option>
                         <option value="general">General Inquiry</option>
@@ -221,7 +251,9 @@ export function Contact() {
                     </div>
                     
                     <div className="form-group">
-                      <label htmlFor="message" className="form-label">Your Message</label>
+                      <label htmlFor="message" className="form-label">
+                        Your Message <span className="required-star" aria-hidden="true">*</span>
+                      </label>
                       <textarea
                         id="message"
                         name="message"
@@ -230,11 +262,24 @@ export function Contact() {
                         value={formData.message}
                         onChange={handleChange}
                         required
+                        aria-required="true"
                       ></textarea>
                     </div>
                     
-                    <button type="submit" className="form-button">
-                      Send Message
+                    <button
+                      type="submit"
+                      className="form-button"
+                      disabled={isLoading}
+                      style={{ opacity: isLoading ? 0.8 : 1 }}
+                    >
+                      {isLoading ? (
+                        <>
+                          <FaSpinner className="spinner" aria-hidden="true" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        "Send Message"
+                      )}
                     </button>
                   </form>
                 </>
