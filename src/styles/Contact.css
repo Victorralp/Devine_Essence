@@ -429,4 +429,20 @@
     opacity: 1;
     transform: scale(1);
   }
-} 
+}
+/* Palette UX Enhancements */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.required-star {
+  color: #dc3545;
+  margin-left: 4px;
+}
