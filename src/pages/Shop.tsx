@@ -2,14 +2,14 @@ import { products } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 import { MagnifyingGlassIcon, FunnelIcon } from '@heroicons/react/24/outline';
 import { useState, useEffect } from 'react';
-import { useCart } from '../context/CartContext';
+// import { useCart } from '../context/CartContext';
 import '../styles/Shop.css';
 
 export function Shop() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [filteredProducts, setFilteredProducts] = useState(products);
-  const { addToCart } = useCart();
+  // useCart is not used in this component currently
   
   // Get unique categories from products
   const categories = ['All', ...Array.from(new Set(products.map(product => product.category)))];
@@ -52,6 +52,7 @@ export function Shop() {
                 key={category}
                 className={`category-tab ${selectedCategory === category ? 'active' : ''}`}
                 onClick={() => setSelectedCategory(category)}
+                aria-pressed={selectedCategory === category}
               >
                 {category}
               </button>
@@ -72,6 +73,7 @@ export function Shop() {
                 placeholder="Search spiritual products..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Search spiritual products"
               />
             </div>
             
@@ -84,6 +86,7 @@ export function Shop() {
                 className="filter-dropdown"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
+                aria-label="Filter products by category"
               >
                 {categories.map(category => (
                   <option key={category} value={category}>{category}</option>
@@ -103,7 +106,7 @@ export function Shop() {
                 <ProductCard 
                   key={product.id} 
                   product={product} 
-                  data-product-id={product.id} 
+                  data-product-id={product.id.toString()}
                 />
               ))}
             </div>

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState, useRef } from 'react';
 import { products } from '../data/products';
-import { ProductCard } from '../components/ProductCard';
 
 export function Home() {
   // Get the first 3 products for featured section
@@ -10,7 +9,7 @@ export function Home() {
   // Slider state
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   // Scroll animation observer
   useEffect(() => {
