@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility Gaps in Lists vs. Modals
+**Learning:** I noticed that while individual product views (modals) often get attention for accessibility (labels, focus management), list items like cart rows are frequently overlooked. The cart items had three interactive buttons with zero screen reader context, making the cart management experience completely broken for blind users.
+**Action:** When auditing components, specifically look for "repeater" components like list items or table rows, as developers often forget that repeating controls need unique context (e.g., "Remove [Product Name]" vs just "Remove").
