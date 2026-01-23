@@ -27,6 +27,7 @@ export function CartItem({ item }: CartItemProps) {
           onClick={() => updateQuantity(item.id, item.quantity - 1)}
           className="p-1 rounded-full bg-gray-100 hover:bg-gray-200"
           disabled={item.quantity <= 1}
+          aria-label="Decrease quantity"
         >
           <MinusIcon className="h-4 w-4 text-gray-600" />
         </button>
@@ -36,6 +37,7 @@ export function CartItem({ item }: CartItemProps) {
         <button
           onClick={() => updateQuantity(item.id, item.quantity + 1)}
           className="p-1 rounded-full bg-gray-100 hover:bg-gray-200"
+          aria-label="Increase quantity"
         >
           <PlusIcon className="h-4 w-4 text-gray-600" />
         </button>
@@ -48,6 +50,7 @@ export function CartItem({ item }: CartItemProps) {
       <button
         onClick={() => removeFromCart(item.id)}
         className="ml-6 text-gray-400 hover:text-red-500"
+        aria-label="Remove item"
       >
         <TrashIcon className="h-5 w-5" />
       </button>
