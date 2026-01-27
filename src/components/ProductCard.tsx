@@ -11,17 +11,20 @@ interface ProductCardProps {
 export function ProductCard({ product, ...props }: ProductCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [srMessage, setSrMessage] = useState('');
   const { addToCart } = useCart();
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
     addToCart(product);
+    setSrMessage(`Added ${product.name} to cart`);
     
     // Show visual feedback
     const button = e.currentTarget as HTMLButtonElement;
     button.classList.add('added');
     setTimeout(() => {
       button.classList.remove('added');
+      setSrMessage('');
     }, 1500);
   };
 
@@ -115,6 +118,11 @@ export function ProductCard({ product, ...props }: ProductCardProps) {
         onClose={() => setIsModalOpen(false)}
         onAddToCart={() => addToCart(product)}
       />
+
+      {/* Screen reader notification */}
+      <div className="sr-only" role="status" aria-live="polite">
+        {srMessage}
+      </div>
     </>
   );
 } 

@@ -8,7 +8,7 @@ export function ProductDetail() {
   const { id } = useParams<{ id: string }>();
   const { addToCart } = useCart();
   
-  const product = products.find(p => p.id === id);
+  const product = products.find(p => p.id === Number(id));
   const [quantity, setQuantity] = useState(1);
   
   if (!product) {
@@ -21,7 +21,9 @@ export function ProductDetail() {
   }
 
   const handleAddToCart = () => {
-    addToCart({ ...product, quantity });
+    for (let i = 0; i < quantity; i++) {
+      addToCart(product);
+    }
   };
 
   return (
@@ -45,10 +47,10 @@ export function ProductDetail() {
                 {[...Array(5)].map((_, i) => (
                   <FaStar 
                     key={i} 
-                    className={i < product.rating ? "star filled" : "star"} 
+                    className={i < (product.rating || 0) ? "star filled" : "star"}
                   />
                 ))}
-                <span className="rating-count">({product.reviewCount} reviews)</span>
+                <span className="rating-count">({product.reviewCount || 0} reviews)</span>
               </div>
             </div>
             
@@ -62,7 +64,7 @@ export function ProductDetail() {
             <div className="product-benefits">
               <h3>Benefits</h3>
               <ul className="benefits-list">
-                {product.benefits.map((benefit, index) => (
+                {product.benefits?.map((benefit, index) => (
                   <li key={index} className="benefit-item">
                     <span className="benefit-bullet">•</span> {benefit}
                   </li>
@@ -106,13 +108,13 @@ export function ProductDetail() {
             {/* Additional Info */}
             <div className="additional-info">
               <div className="info-item">
-                <span className="info-label">Origin:</span> {product.origin}
+                <span className="info-label">Origin:</span> {product.origin || 'N/A'}
               </div>
               <div className="info-item">
-                <span className="info-label">Material:</span> {product.material}
+                <span className="info-label">Material:</span> {product.material || 'N/A'}
               </div>
               <div className="info-item">
-                <span className="info-label">Dimensions:</span> {product.dimensions}
+                <span className="info-label">Dimensions:</span> {product.dimensions || 'N/A'}
               </div>
             </div>
           </div>
