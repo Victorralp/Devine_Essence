@@ -10,7 +10,7 @@ export function Home() {
   // Slider state
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   
   // Scroll animation observer
   useEffect(() => {
@@ -260,34 +260,11 @@ export function Home() {
           
           <div className="product-grid">
             {featuredProducts.map((product, index) => (
-              <div 
-                className={`card hover-scale hover-glow animate-on-scroll animate-delay-${(index + 2) * 100}`} 
+              <ProductCard
                 key={product.id}
-              >
-                <div className="card-img-container hover-zoom">
-                  <img src={product.image} alt={product.name} className="card-img" loading="lazy" />
-                  {product.isNew && <span className="card-badge">New</span>}
-                  <div className="card-quick-view">Quick View</div>
-                </div>
-                <div className="card-body">
-                  <h3 className="card-title">{product.name}</h3>
-                  <p className="card-text">{product.description}</p>
-                  
-                  <div className="product-benefits">
-                    <div className="product-benefit">Ethically sourced materials</div>
-                    <div className="product-benefit">Charged under the full moon</div>
-                    <div className="product-benefit">Handcrafted with intention</div>
-                  </div>
-                  
-                  <div className="card-price">₦{product.price.toFixed(2)}</div>
-                  <div className="card-actions">
-                    <Link to={`/product/${product.id}`} className="btn view-details-btn">
-                      View Details
-                    </Link>
-                    <button className="btn add-to-cart-btn">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
+                product={product}
+                className={`animate-on-scroll animate-delay-${(index + 2) * 100}`}
+              />
             ))}
           </div>
           

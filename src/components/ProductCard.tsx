@@ -2,13 +2,15 @@ import { useState } from 'react';
 import { Product } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { ProductModal } from './ProductModal';
+import './ProductCard.css';
 
 interface ProductCardProps {
   product: Product;
   'data-product-id'?: string;
+  className?: string;
 }
 
-export function ProductCard({ product, ...props }: ProductCardProps) {
+export function ProductCard({ product, className = '', ...props }: ProductCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const { addToCart } = useCart();
@@ -34,7 +36,7 @@ export function ProductCard({ product, ...props }: ProductCardProps) {
   return (
     <>
       <div 
-        className="product-card hover-scale hover-glow" 
+        className={`product-card hover-scale hover-glow ${className}`}
         {...props}
         onClick={() => setIsModalOpen(true)}
         onKeyDown={(e) => {
