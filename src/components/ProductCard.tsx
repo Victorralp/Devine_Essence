@@ -5,17 +5,26 @@ import { ProductModal } from './ProductModal';
 
 interface ProductCardProps {
   product: Product;
-  'data-product-id'?: string;
+  'data-product-id'?: string | number;
 }
 
 export function ProductCard({ product, ...props }: ProductCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [feedbackMessage, setFeedbackMessage] = useState('');
   const { addToCart } = useCart();
+
+  const showFeedback = (message: string) => {
+    setFeedbackMessage(message);
+    setTimeout(() => {
+      setFeedbackMessage('');
+    }, 3000);
+  };
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
     addToCart(product);
+    showFeedback(`Added ${product.name} to cart`);
     
     // Show visual feedback
     const button = e.currentTarget as HTMLButtonElement;
@@ -33,6 +42,14 @@ export function ProductCard({ product, ...props }: ProductCardProps) {
 
   return (
     <>
+      <div
+        className="sr-only"
+        role="status"
+        aria-live="polite"
+      >
+        {feedbackMessage}
+      </div>
+
       <div 
         className="product-card hover-scale hover-glow" 
         {...props}
@@ -113,8 +130,8 @@ export function ProductCard({ product, ...props }: ProductCardProps) {
         product={product}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        onAddToCart={() => addToCart(product)}
+        onAddToCart={() => showFeedback(`Added ${product.name} to cart`)}
       />
     </>
   );
-} 
+}
