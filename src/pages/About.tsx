@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { FaLeaf, FaHeart, FaGem, FaGlobeAmericas, FaUsers, FaStar, FaQuoteLeft, FaPlay } from 'react-icons/fa';
+import { FaLeaf, FaHeart, FaGem, FaQuoteLeft, FaPlay } from 'react-icons/fa';
 import '../styles/About.css';
 
 export const About = () => {
