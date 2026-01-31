@@ -7,6 +7,13 @@ export interface Product {
   details: string;
   category: string;
   isNew?: boolean;
+  rating?: number;
+  reviewCount?: number;
+  benefits?: string[];
+  origin?: string;
+  material?: string;
+  dimensions?: string;
+  usage?: string;
 }
 
 export const products: Product[] = [
