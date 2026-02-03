@@ -2,14 +2,12 @@ import { products } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 import { MagnifyingGlassIcon, FunnelIcon } from '@heroicons/react/24/outline';
 import { useState, useEffect } from 'react';
-import { useCart } from '../context/CartContext';
 import '../styles/Shop.css';
 
 export function Shop() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [filteredProducts, setFilteredProducts] = useState(products);
-  const { addToCart } = useCart();
   
   // Get unique categories from products
   const categories = ['All', ...Array.from(new Set(products.map(product => product.category)))];
@@ -103,7 +101,7 @@ export function Shop() {
                 <ProductCard 
                   key={product.id} 
                   product={product} 
-                  data-product-id={product.id} 
+                  data-product-id={String(product.id)}
                 />
               ))}
             </div>
