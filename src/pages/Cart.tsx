@@ -78,7 +78,8 @@ export function Cart() {
                   <button 
                     onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
                     className="quantity-btn"
-                    aria-label="Decrease quantity"
+                    aria-label={`Decrease quantity of ${item.name}`}
+                    disabled={item.quantity <= 1}
                   >
                     <FaMinus />
                   </button>
@@ -86,7 +87,7 @@ export function Cart() {
                   <button 
                     onClick={() => updateQuantity(item.id, item.quantity + 1)}
                     className="quantity-btn"
-                    aria-label="Increase quantity"
+                    aria-label={`Increase quantity of ${item.name}`}
                   >
                     <FaPlus />
                   </button>
@@ -97,7 +98,7 @@ export function Cart() {
                 <button 
                   onClick={() => removeFromCart(item.id)} 
                   className="remove-btn"
-                  aria-label="Remove item"
+                  aria-label={`Remove ${item.name} from cart`}
                 >
                   <FaTrash />
                 </button>
