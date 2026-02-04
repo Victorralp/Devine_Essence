@@ -1,0 +1,16 @@
+
+> divine-essence@0.0.0 dev /app
+> vite
+
+
+  VITE v5.4.21  ready in 342 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+11:52:44 AM [vite] hmr update /src/pages/About.tsx
+11:52:54 AM [vite] hmr update /src/pages/Home.tsx
+11:53:03 AM [vite] hmr update /src/pages/Shop.tsx
+11:53:29 AM [vite] hmr update /src/pages/Shop.tsx
+11:54:27 AM [vite] hmr update /src/pages/Home.tsx, /src/pages/Shop.tsx
+11:54:32 AM [vite] hmr update /src/pages/Home.tsx
+11:54:37 AM [vite] hmr update /src/pages/Shop.tsx

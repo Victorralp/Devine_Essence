@@ -282,6 +282,15 @@
   color: var(--color-primary);
 }
 
+.quantity-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  background-color: #f9f9f9;
+  border-color: var(--color-border);
+  color: var(--color-text-dark);
+}
+
 .quantity-value {
   min-width: 30px;
   text-align: center;

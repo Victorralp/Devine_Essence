@@ -1,0 +1,3 @@
+## 2024-10-24 - Interactive Control States & Data Consistency
+**Learning:** The `ProductDetail` page's quantity selector was visually present but functionally disconnected from the `addToCart` logic (which only added 1 item). Also, quantity buttons in Cart and ProductDetail lacked disabled states when at minimum values, potentially confusing users. Data interfaces (`Product`) were out of sync with component usage, causing build failures.
+**Action:** When adding quantity controls, always verify the downstream `addToCart` function accepts quantity or implement a loop. Ensure `Product` interfaces reflect all UI-consumed fields as optional if data is sparse. Always add `disabled` attributes to decrement buttons when at minimum value.
