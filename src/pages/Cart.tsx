@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
 import { FaTrash, FaMinus, FaPlus, FaShoppingCart } from 'react-icons/fa';
@@ -5,12 +6,30 @@ import '../styles/Cart.css';
 
 export function Cart() {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
+  const [announcement, setAnnouncement] = useState('');
   
   const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
   const shippingCost = subtotal > 0 ? 5.99 : 0;
   const tax = subtotal * 0.07;
   const total = subtotal + shippingCost + tax;
   
+  const handleDecrease = (id: number, quantity: number, name: string) => {
+    if (quantity > 1) {
+      updateQuantity(id, quantity - 1);
+      setAnnouncement(`Decreased quantity of ${name} to ${quantity - 1}`);
+    }
+  };
+
+  const handleIncrease = (id: number, quantity: number, name: string) => {
+    updateQuantity(id, quantity + 1);
+    setAnnouncement(`Increased quantity of ${name} to ${quantity + 1}`);
+  };
+
+  const handleRemove = (id: number, name: string) => {
+    removeFromCart(id);
+    setAnnouncement(`Removed ${name} from cart`);
+  };
+
   if (cart.length === 0) {
     return (
       <div className="cart-page">
@@ -76,17 +95,17 @@ export function Cart() {
                 </div>
                 <div className="item-quantity">
                   <button 
-                    onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
+                    onClick={() => handleDecrease(item.id, item.quantity, item.name)}
                     className="quantity-btn"
-                    aria-label="Decrease quantity"
+                    aria-label={`Decrease quantity of ${item.name}`}
                   >
                     <FaMinus />
                   </button>
                   <span className="quantity-value">{item.quantity}</span>
                   <button 
-                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    onClick={() => handleIncrease(item.id, item.quantity, item.name)}
                     className="quantity-btn"
-                    aria-label="Increase quantity"
+                    aria-label={`Increase quantity of ${item.name}`}
                   >
                     <FaPlus />
                   </button>
@@ -95,9 +114,9 @@ export function Cart() {
                   ₦{(item.price * item.quantity).toFixed(2)}
                 </div>
                 <button 
-                  onClick={() => removeFromCart(item.id)} 
+                  onClick={() => handleRemove(item.id, item.name)}
                   className="remove-btn"
-                  aria-label="Remove item"
+                  aria-label={`Remove ${item.name} from cart`}
                 >
                   <FaTrash />
                 </button>
@@ -128,8 +147,12 @@ export function Cart() {
             <button onClick={clearCart} className="btn-clear">Clear Cart</button>
             <Link to="/shop" className="btn-continue">Continue Shopping</Link>
           </div>
+
+          <div className="sr-only" role="status" aria-live="polite">
+            {announcement}
+          </div>
         </div>
       </div>
     </div>
   );
-} 
+}
